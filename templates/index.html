@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NBA Card Collection Database</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-900 text-gray-100 min-h-screen p-3 md:p-6 font-sans">
+    <div class="max-w-7xl mx-auto">
+        <h1 class="text-2xl md:text-3xl font-extrabold text-white mb-4 md:mb-6 text-center">NBA Card Database Manager</h1>
+        
+        <!-- Action Buttons -->
+        <div class="mb-4 text-right">
+            <button onclick="toggleForm()" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded text-sm transition shadow-md w-full sm:w-auto">
+                ? Add New Entry / Take Photo
+            </button>
+        </div>
+
+        <!-- Add Card Form -->
+        <div id="addCardForm" class="hidden bg-gray-800 p-4 md:p-6 rounded-lg shadow-lg mb-6 border border-gray-700">
+            <h2 class="text-lg font-bold mb-4 text-blue-400 border-b border-gray-700 pb-2">Add New Card Entry</h2>
+            <form action="/" method="POST" enctype="multipart/form-data">
+                <h3 class="text-xs font-bold uppercase tracking-wider text-blue-400 mb-3">1. Player Identity</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 mb-5">
+                    <div>
+                        <label class="block text-xs font-semibold mb-1 text-gray-400">Name *</label>
+                        <input type="text" name="name" required class="w-full bg-gray-700 border border-gray-600 rounded p-2.5 text-white text-base">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold mb-1 text-gray-400">Updated Name</label>
+                        <input type="text" name="updated_name" class="w-full bg-gray-700 border border-gray-600 rounded p-2.5 text-white text-base">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold mb-1 text-gray-400">Position</label>
+                        <input type="text" name="position" placeholder="PG / SG / SF / PF / C" class="w-full bg-gray-700 border border-gray-600 rounded p-2.5 text-white text-base">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold mb-1 text-gray-400">Jersey Number</label>
+                        <input type="text" name="jersey_number" placeholder="23" class="w-full bg-gray-700 border border-gray-600 rounded p-2.5 text-white text-base">
+                    </div>
+                    <div class="sm:col-span-2 md:col-span-4">
+                        <label class="block text-xs font-semibold mb-1 text-gray-400">School / College</label>
+                        <input type="text" name="school" class="w-full bg-gray-700 border border-gray-600 rounded p-2.5 text-white text-base">
+                    </div>
+                </div>
+
+                <h3 class="text-xs font-bold uppercase tracking-wider text-blue-400 mb-3">2. Timeframe & Career</h3>
+                <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 mb-5">
+                    <div>
+                        <label class="block text-xs font-semibold mb-1 text-gray-400">Years</label>
+                        <input type="text" name="years" class="w-full bg-gray-700 border border-gray-600 rounded p-2.5 text-base text-white">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold mb-1 text-gray-400">Years in NBA</label>
+                        <input type="text" name="years_in_nba" class="w-full bg-gray-700 border border-gray-600 rounded p-2.5 text-base text-white">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold mb-1 text-gray-400">Start (Year)</label>
+                        <input type="text" name="start" class="w-full bg-gray-700 border border-gray-600 rounded p-2.5 text-base text-white">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold mb-1 text-gray-400">End (Year)</label>
+                        <input type="text" name="end" class="w-full bg-gray-700 border border-gray-600 rounded p-2.5 text-base text-white">
+                    </div>
+                    <div class="col-span-2 sm:col-span-1">
+                        <label class="block text-xs font-semibold mb-1 text-gray-400">End Year Status</label>
+                        <input type="text" name="end_year" class="w-full bg-gray-700 border border-gray-600 rounded p-2.5 text-base text-white">
+                    </div>
+                </div>
+
+                <h3 class="text-xs font-bold uppercase tracking-wider text-blue-400 mb-3">3. Variations Owned</h3>
+                <div class="grid grid-cols-3 gap-2 mb-5 bg-gray-900 p-3 rounded border border-gray-700 text-center">
+                    <label class="flex flex-col items-center p-2 rounded border border-gray-700 bg-gray-800 cursor-pointer">
+                        <input type="checkbox" name="status_base" value="1" class="h-5 w-5 text-blue-500 mb-1">
+                        <span class="text-xs text-gray-300 font-bold">Base</span>
+                    </label>
+                    <label class="flex flex-col items-center p-2 rounded border border-gray-700 bg-gray-800 cursor-pointer">
+                        <input type="checkbox" name="status_auto" value="1" class="h-5 w-5 text-blue-500 mb-1">
+                        <span class="text-xs text-gray-300 font-bold">Auto</span>
+                    </label>
+                    <label class="flex flex-col items-center p-2 rounded border border-gray-700 bg-gray-800 cursor-pointer">
+                        <input type="checkbox" name="status_patch" value="1" class="h-5 w-5 text-blue-500 mb-1">
+                        <span class="text-xs text-gray-300 font-bold">Patch</span>
+                    </label>
+                </div>
+
+                <h3 class="text-xs font-bold uppercase tracking-wider text-blue-400 mb-3">4. Logistics & Camera Upload</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 mb-5">
+                    <div>
+                        <label class="block text-xs font-semibold mb-1 text-gray-400">Storage Location</label>
+                        <input type="text" name="location" class="w-full bg-gray-700 border border-gray-600 rounded p-2.5 text-base text-white">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold mb-1 text-gray-400">Price Paid ($)</label>
+                        <input type="number" step="0.01" name="price" class="w-full bg-gray-700 border border-gray-600 rounded p-2.5 text-base text-white">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold mb-1 text-gray-400">Origin</label>
+                        <input type="text" name="origin" class="w-full bg-gray-700 border border-gray-600 rounded p-2.5 text-base text-white">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold mb-1 text-gray-400">Process Required</label>
+                        <input type="text" name="process_required" class="w-full bg-gray-700 border border-gray-600 rounded p-2.5 text-base text-white">
+                    </div>
+                    <div class="sm:col-span-2 md:col-span-4">
+                        <label class="block text-xs font-semibold mb-1 text-gray-400">?? Take Card Photos / Add Multiple Images</label>
+                        <input type="file" name="attachments" accept="image/*" capture="environment" multiple class="w-full text-sm text-gray-400 file:mr-3 file:py-2.5 file:px-4 file:rounded file:border-0 file:bg-blue-600 file:text-white text-base">
+                    </div>
+                </div>
+
+                <h3 class="text-xs font-bold uppercase tracking-wider text-blue-400 mb-3">5. URLs & Notes</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-5">
+                    <div>
+                        <label class="block text-xs font-semibold mb-1 text-gray-400">Signed URL</label>
+                        <input type="url" name="signed_url" class="w-full bg-gray-700 border border-gray-600 rounded p-2.5 text-base text-white">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold mb-1 text-gray-400">Auto URL</label>
+                        <input type="url" name="auto_url" class="w-full bg-gray-700 border border-gray-600 rounded p-2.5 text-base text-white">
+                    </div>
+                    <div class="sm:col-span-2">
+                        <label class="block text-xs font-semibold mb-1 text-gray-400">Notes</label>
+                        <textarea name="notes" rows="2" class="w-full bg-gray-700 border border-gray-600 rounded p-2.5 text-base text-white"></textarea>
+                    </div>
+                </div>
+
+                <div class="mt-4 flex flex-col sm:flex-row gap-2">
+                    <button type="submit" class="w-full sm:flex-1 bg-green-600 text-white font-bold p-3 rounded text-base hover:bg-green-700 transition">Save Record</button>
+                    <button type="button" onclick="toggleForm()" class="w-full sm:w-auto bg-gray-600 text-white font-bold p-3 rounded text-base hover:bg-gray-700 transition">Cancel</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Toolbar -->
+        <div class="bg-gray-800 p-4 rounded-lg shadow border border-gray-700 mb-6 grid grid-cols-1 md:grid-cols-4 gap-3 sticky top-2 z-30">
+            <div class="flex flex-col space-y-1">
+                <label class="text-xs font-bold text-blue-400 uppercase">1. Filter Field</label>
+                <div class="flex gap-1">
+                    <select id="filterField" onchange="runEngine()" class="bg-gray-900 border border-gray-700 rounded p-2 text-xs text-white max-w-[100px]">
+                        <option value="all">All Fields</option>
+                        <option value="name">Name</option>
+                        <option value="position">Position</option>
+                        <option value="school">School</option>
+                        <option value="location">Location</option>
+                        <option value="status_base">Base Status</option>
+                        <option value="status_auto">Auto Status</option>
+                        <option value="status_patch">Patch Status</option>
+                        <option value="origin">Origin</option>
+                        <option value="process_required">Process Req</option>
+                    </select>
+                    <input type="text" id="filterInput" onkeyup="runEngine()" placeholder="Search..." class="w-full bg-gray-900 border border-gray-700 rounded p-2 text-xs text-white placeholder-gray-500">
+                </div>
+            </div>
+
+            <div class="flex flex-col space-y-1">
+                <label class="text-xs font-bold text-blue-400 uppercase">2. Sort By Field</label>
+                <div class="flex gap-1">
+                    <select id="sortField" onchange="runEngine()" class="w-full bg-gray-900 border border-gray-700 rounded p-2 text-xs text-white">
+                        <option value="name">Name</option>
+                        <option value="jersey_number">Jersey #</option>
+                        <option value="location">Location</option>
+                        <option value="price">Price Paid</option>
+                        <option value="years_in_nba">NBA Years</option>
+                    </select>
+                    <button id="sortDirection" onclick="toggleSortDirection()" class="bg-gray-700 border border-gray-600 rounded p-2 text-xs font-bold text-white min-w-[40px]">A-Z</button>
+                </div>
+            </div>
+
+            <div class="flex flex-col space-y-1">
+                <label class="text-xs font-bold text-blue-400 uppercase">3. Group By Layout</label>
+                <select id="groupField" onchange="runEngine()" class="w-full bg-gray-900 border border-gray-700 rounded p-2 text-xs text-white">
+                    <option value="none">None (Plain List)</option>
+                    <option value="location">Storage Location</option>
+                    <option value="position">Position</option>
+                    <option value="school">School / College</option>
+                    <option value="status_base">Has Base Card</option>
+                    <option value="status_auto">Has Auto Card</option>
+                    <option value="status_patch">Has Patch Card</option>
+                </select>
+            </div>
+
+            <div class="flex flex-col justify-center items-center bg-gray-900 rounded p-2 border border-gray-750">
+                <span class="text-[10px] uppercase font-bold text-gray-400">Showing Records</span>
+                <span id="recordCounter" class="text-xl font-black text-green-400">0</span>
+            </div>
+        </div>
+
+        <div id="viewAnchor"></div>
+    </div>
+
+    <script>
+        let baseCards = [
+            {% for card in cards %}
+            {
+                id: {{ card.id }},
+                name: "{{ card.name|escape }}",
+                updated_name: "{{ card.updated_name|escape if card.updated_name else '' }}",
+                position: "{{ card.position|escape if card.position else '' }}",
+                school: "{{ card.school|escape if card.school else '' }}",
+                jersey_number: "{{ card.jersey_number|escape if card.jersey_number else '' }}",
+                years: "{{ card.years|escape if card.years else '' }}",
+                years_in_nba: parseInt("{{ card.years_in_nba }}") || 0,
+                start: "{{ card.start|escape if card.start else '' }}",
+                end: "{{ card.end|escape if card.end else '' }}",
+                end_year: "{{ card.end_year|escape if card.end_year else '' }}",
+                status_base: {{ card.status_base }},
+                status_auto: {{ card.status_auto }},
+                status_patch: {{ card.status_patch }},
+                location: "{{ card.location|escape if card.location else 'Unassigned' }}",
+                price: parseFloat("{{ card.price }}") || 0.00,
+                origin: "{{ card.origin|escape if card.origin else '' }}",
+                process_required: "{{ card.process_required|escape if card.process_required else '' }}",
+                signed_url: "{{ card.signed_url|escape if card.signed_url else '' }}",
+                auto_url: "{{ card.auto_url|escape if card.auto_url else '' }}",
+                notes: "{{ card.notes|escape if card.notes else '' }}",
+                images: [
+                    {% for img in card.image_list %}
+                    "{{ img }}"{% if not loop.last %},{% endif %}
+                    {% endfor %}
+                ]
+            }{% if not loop.last %},{% endif %}
+            {% endfor %}
+        ];
+
+        let currentSortAsc = true;
+
+        function toggleForm() {
+            const form = document.getElementById('addCardForm');
+            form.classList.toggle('hidden');
+        }
+
+        function toggleSortDirection() {
+            currentSortAsc = !currentSortAsc;
+            document.getElementById('sortDirection').innerText = currentSortAsc ? "A-Z" : "Z-A";
+            runEngine();
+        }
+
+        function runEngine() {
+            let processed = [...baseCards];
+
+            const field = document.getElementById("filterField").value;
+            const rawQuery = document.getElementById("filterInput").value.toLowerCase().trim();
+
+            if(rawQuery !== "") {
+                processed = processed.filter(item => {
+                    if (field.startsWith("status_")) {
+                        const isTrueMatch = ["yes", "owned", "1", "true", "?"].includes(rawQuery);
+                        const isFalseMatch = ["no", "needed", "0", "false", "-"].includes(rawQuery);
+                        
+                        if (isTrueMatch) return item[field] === 1;
+                        if (isFalseMatch) return item[field] === 0;
+                        return false;
+                    }
+                    
+                    if (field === "all") {
+                        return Object.values(item).some(v => String(v).toLowerCase().includes(rawQuery));
+                    } else {
+                        return String(item[field]).toLowerCase().includes(rawQuery);
+                    }
+                });
+            }
+
+            const sortKey = document.getElementById("sortField").value;
+            processed.sort((a, b) => {
+                let valA = a[sortKey];
+                let valB = b[sortKey];
+
+                if (typeof valA === 'string') valA = valA.toLowerCase();
+                if (typeof valB === 'string') valB = valB.toLowerCase();
+
+                if (valA < valB) return currentSortAsc ? -1 : 1;
+                if (valA > valB) return currentSortAsc ? 1 : -1;
+                return 0;
+            });
+
+            document.getElementById("recordCounter").innerText = processed.length;
+
+            const groupKey = document.getElementById("groupField").value;
+            const container = document.getElementById("viewAnchor");
+            container.innerHTML = "";
+
+            if (groupKey === "none") {
+                renderGroupSegment(container, "All Cards", processed);
+            } else {
+                let groups = {};
+                processed.forEach(item => {
+                    let keyVal = item[groupKey];
+                    if (groupKey.startsWith("status_")) {
+                        keyVal = keyVal === 1 ? "Yes (True)" : "No (False)";
+                    }
+                    if (!groups[keyVal]) groups[keyVal] = [];
+                    groups[keyVal].push(item);
+                });
+
+                Object.keys(groups).sort().forEach(gName => {
+                    renderGroupSegment(container, `${groupKey.toUpperCase()}: ${gName}`, groups[gName]);
+                });
+            }
+        }
+
+        function renderGroupSegment(parentContainer, title, items) {
+            if(items.length === 0) return;
+
+            let section = document.createElement("div");
+            section.className = "mb-8";
+            section.innerHTML = `
+                <div class="bg-gray-800 text-blue-400 font-bold px-4 py-2 rounded-t border-b border-gray-700 uppercase tracking-wider text-xs flex justify-between items-center shadow">
+                    <span>?? ${title}</span>
+                    <span class="bg-gray-900 text-gray-400 text-[10px] px-2 py-0.5 rounded font-mono">${items.length} items</span>
+                </div>
+                
+                <div class="hidden lg:block bg-gray-800 border-x border-b border-gray-700 overflow-x-auto max-h-[400px]">
+                    <table class="min-w-full divide-y divide-gray-700 text-sm text-left whitespace-nowrap">
+                        <thead class="bg-gray-850 text-gray-400 sticky top-0 uppercase text-xs font-bold tracking-wider z-10">
+                            <tr>
+                                <th class="px-4 py-2 border-r border-gray-700">Images</th>
+                                <th class="px-4 py-2 border-r border-gray-700">Name</th>
+                                <th class="px-4 py-2 border-r border-gray-700">AKA</th>
+                                <th class="px-4 py-2 border-r border-gray-700">Pos</th>
+                                <th class="px-4 py-2 border-r border-gray-700">School</th>
+                                <th class="px-4 py-2 border-r border-gray-700">#</th>
+                                <th class="px-4 py-2 border-r border-gray-700">Years</th>
+                                <th class="px-4 py-2 border-r border-gray-700">NBA Yrs</th>
+                                <th class="px-4 py-2 border-r border-gray-700">Start</th>
+                                <th class="px-4 py-2 border-r border-gray-700">End</th>
+                                <th class="px-4 py-2 border-r border-gray-700">End Status</th>
+                                <th class="px-4 py-2 border-r border-gray-700">Base</th>
+                                <th class="px-4 py-2 border-r border-gray-700">Auto</th>
+                                <th class="px-4 py-2 border-r border-gray-700">Patch</th>
+                                <th class="px-4 py-2 border-r border-gray-700">Location</th>
+                                <th class="px-4 py-2 border-r border-gray-700">Price</th>
+                                <th class="px-4 py-2 border-r border-gray-700">Origin</th>
+                                <th class="px-4 py-2 border-r border-gray-700">Process Req</th>
+                                <th class="px-4 py-2 border-r border-gray-700">URLs</th>
+                                <th class="px-4 py-2">Notes</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-700 bg-gray-800 text-gray-300">
+                            ${items.map(c => `
+                                <tr class="hover:bg-gray-750">
+                                    <td class="px-4 py-1.5 border-r border-gray-700">
+                                        <div class="flex space-x-1 max-w-[120px] overflow-x-auto">
+                                            ${c.images.map(img => `<a href="/static/${img}" target="_blank"><img src="/static/${img}" class="w-8 h-8 object-cover rounded border border-gray-600"></a>`).join('') || '<span class="text-gray-600 italic text-xs">None</span>'}
+                                        </div>
+                                    </td>
+                                    <td class="px-4 py-1.5 border-r border-gray-700 font-bold text-white">${c.name}</td>
+                                    <td class="px-4 py-1.5 border-r border-gray-700 italic text-gray-400">${c.updated_name}</td>
+                                    <td class="px-4 py-1.5 border-r border-gray-700 text-center">${c.position}</td>
+                                    <td class="px-4 py-1.5 border-r border-gray-700">${c.school}</td>
+                                    <td class="px-4 py-1.5 border-r border-gray-700 font-mono text-center">${c.jersey_number}</td>
+                                    <td class="px-4 py-1.5 border-r border-gray-700 text-center">${c.years}</td>
+                                    <td class="px-4 py-1.5 border-r border-gray-700 text-center">${c.years_in_nba}</td>
+                                    <td class="px-4 py-1.5 border-r border-gray-700 text-center">${c.start}</td>
+                                    <td class="px-4 py-1.5 border-r border-gray-700 text-center">${c.end}</td>
+                                    <td class="px-4 py-1.5 border-r border-gray-700">${c.end_year}</td>
+                                    <td class="px-4 py-1.5 border-r border-gray-700 text-center">${c.status_base ? '<span class="text-green-400 font-bold">?</span>':'-'}</td>
+                                    <td class="px-4 py-1.5 border-r border-gray-700 text-center">${c.status_auto ? '<span class="text-purple-400 font-bold">?</span>':'-'}</td>
+                                    <td class="px-4 py-1.5 border-r border-gray-700 text-center">${c.status_patch ? '<span class="text-yellow-400 font-bold">?</span>':'-'}</td>
+                                    <td class="px-4 py-1.5 border-r border-gray-700 font-bold text-blue-300">${c.location}</td>
+                                    <td class="px-4 py-1.5 border-r border-gray-700 text-right font-mono">$${c.price.toFixed(2)}</td>
+                                    <td class="px-4 py-1.5 border-r border-gray-700">${c.origin}</td>
+                                    <td class="px-4 py-1.5 border-r border-gray-700 text-yellow-500 font-semibold">${c.process_required}</td>
+                                    <td class="px-4 py-1.5 border-r border-gray-700 space-x-1">
+                                        ${c.signed_url ? `<a href="${c.signed_url}" target="_blank" class="text-blue-400 text-xs underline">Signed??</a>`:''}
+                                        ${c.auto_url ? `<a href="${c.auto_url}" target="_blank" class="text-blue-400 text-xs underline">Auto??</a>`:''}
+                                    </td>
+                                    <td class="px-4 py-1.5 truncate max-w-xs text-gray-400">${c.notes}</td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="lg:hidden mt-2 space-y-3">
+                    ${items.map(c => `
+                        <div class="bg-gray-800 p-4 rounded-b border-x border-b border-gray-700 shadow-md">
+                            <div class="flex justify-between items-start border-b border-gray-700 pb-2 mb-2">
+                                <div>
+                                    <h4 class="font-extrabold text-white text-base">${c.name}</h4>
+                                    ${c.updated_name ? `<p class="text-xs text-gray-400 italic">AKA: ${c.updated_name}</p>` : ''}
+                                </div>
+                                <div class="text-right">
+                                    <span class="bg-blue-600 text-white font-mono text-xs px-2 py-0.5 rounded">#${c.jersey_number || ''}</span>
+                                    <p class="text-xs text-gray-400 mt-1 font-semibold">${c.position || 'N/A'}</p>
+                                </div>
+                            </div>
+                            
+                            ${c.images.length > 0 ? `
+                                <div class="flex gap-2 overflow-x-auto py-1 mb-2 bg-gray-900 p-1.5 rounded border border-gray-750">
+                                    ${c.images.map(img => `<a href="/static/${img}" target="_blank" class="flex-shrink-0"><img src="/static/${img}" class="w-12 h-12 object-cover rounded border border-gray-600"></a>`).join('')}
+                                </div>
+                            ` : ''}
+
+                            <div class="flex gap-1 mb-2">
+                                ${c.status_base ? '<span class="px-2 py-0.5 text-[10px] font-bold rounded bg-blue-900 text-blue-300 border border-blue-700">BASE</span>' : ''}
+                                ${c.status_auto ? '<span class="px-2 py-0.5 text-[10px] font-bold rounded bg-purple-900 text-purple-300 border border-purple-700">AUTO</span>' : ''}
+                                ${c.status_patch ? '<span class="px-2 py-0.5 text-[10px] font-bold rounded bg-yellow-900 text-yellow-300 border border-yellow-600">PATCH</span>' : ''}
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-x-2 gap-y-1 text-xs text-gray-300 bg-gray-850 p-2.5 rounded">
+                                <div>?? <strong>Loc:</strong> <span class="text-blue-300 font-semibold">${c.location}</span></div>
+                                <div class="text-right">?? <strong>Price:</strong> $${c.price.toFixed(2)}</div>
+                                <div>?? <strong>School:</strong> ${c.school || 'N/A'}</div>
+                                <div class="text-right">? <strong>NBA Yrs:</strong> ${c.years_in_nba}</div>
+                            </div>
+
+                            ${c.signed_url || c.auto_url ? `
+                                <div class="mt-2.5 pt-2 border-t border-gray-700 flex gap-4 text-xs">
+                                    ${c.signed_url ? `<a href="${c.signed_url}" target="_blank" class="text-blue-400 underline font-semibold">Signed Link ??</a>` : ''}
+                                    ${c.auto_url ? `<a href="${c.auto_url}" target="_blank" class="text-blue-400 underline font-semibold">Auto Link ??</a>` : ''}
+                                </div>
+                            ` : ''}
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+            parentContainer.appendChild(section);
+        }
+
+        document.addEventListener("DOMContentLoaded", runEngine);
+    </script>
+</body>
+</html>
