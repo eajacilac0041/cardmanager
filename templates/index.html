@@ -190,7 +190,7 @@
         <div id="viewAnchor"></div>
     </div>
 
-    <!-- EDIT RECORD MODAL -->
+    <!-- Edit Modal -->
     <div id="editModal" class="hidden fixed inset-0 bg-black bg-opacity-75 z-50 flex items-center justify-center p-3 overflow-y-auto">
         <div class="bg-gray-800 p-4 md:p-6 rounded-lg shadow-2xl max-w-4xl w-full border border-gray-700 max-h-[90vh] overflow-y-auto my-auto">
             <div class="flex justify-between items-center mb-4 border-b border-gray-700 pb-2">
@@ -391,6 +391,21 @@
             runEngine();
         }
 
+        function saveCell(cardId, fieldName, newValue) {
+            fetch('/update_cell', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ id: cardId, field: fieldName, value: newValue })
+            })
+            .then(res => res.json())
+            .then(data => {
+                if(data.status === 'success') {
+                    let item = baseCards.find(c => c.id === cardId);
+                    if (item) item[fieldName] = newValue;
+                }
+            });
+        }
+
         function runEngine() {
             let processed = [...baseCards];
 
@@ -465,66 +480,69 @@
                     <span class="bg-gray-900 text-gray-400 text-[10px] px-2 py-0.5 rounded font-mono">${items.length} items</span>
                 </div>
                 
-                <div class="hidden lg:block bg-gray-800 border-x border-b border-gray-700 overflow-x-auto max-h-[400px]">
+                <div class="hidden lg:block bg-gray-800 border-x border-b border-gray-700 overflow-x-auto max-h-[500px]">
                     <table class="min-w-full divide-y divide-gray-700 text-sm text-left whitespace-nowrap">
                         <thead class="bg-gray-850 text-gray-400 sticky top-0 uppercase text-xs font-bold tracking-wider z-10">
                             <tr>
-                                <th class="px-4 py-2 border-r border-gray-700">Actions</th>
-                                <th class="px-4 py-2 border-r border-gray-700">Images</th>
-                                <th class="px-4 py-2 border-r border-gray-700">Name</th>
-                                <th class="px-4 py-2 border-r border-gray-700">AKA</th>
-                                <th class="px-4 py-2 border-r border-gray-700">Pos</th>
-                                <th class="px-4 py-2 border-r border-gray-700">School</th>
-                                <th class="px-4 py-2 border-r border-gray-700">#</th>
-                                <th class="px-4 py-2 border-r border-gray-700">Years</th>
-                                <th class="px-4 py-2 border-r border-gray-700">NBA Yrs</th>
-                                <th class="px-4 py-2 border-r border-gray-700">Start</th>
-                                <th class="px-4 py-2 border-r border-gray-700">End</th>
-                                <th class="px-4 py-2 border-r border-gray-700">End Status</th>
-                                <th class="px-4 py-2 border-r border-gray-700">Base</th>
-                                <th class="px-4 py-2 border-r border-gray-700">Auto</th>
-                                <th class="px-4 py-2 border-r border-gray-700">Patch</th>
-                                <th class="px-4 py-2 border-r border-gray-700">Location</th>
-                                <th class="px-4 py-2 border-r border-gray-700">Price</th>
-                                <th class="px-4 py-2 border-r border-gray-700">Origin</th>
-                                <th class="px-4 py-2 border-r border-gray-700">Process Req</th>
-                                <th class="px-4 py-2 border-r border-gray-700">URLs</th>
-                                <th class="px-4 py-2">Notes</th>
+                                <th class="px-3 py-2 border-r border-gray-700">Actions</th>
+                                <th class="px-3 py-2 border-r border-gray-700">Images</th>
+                                <th class="px-3 py-2 border-r border-gray-700">Name</th>
+                                <th class="px-3 py-2 border-r border-gray-700">AKA</th>
+                                <th class="px-3 py-2 border-r border-gray-700">Pos</th>
+                                <th class="px-3 py-2 border-r border-gray-700">School</th>
+                                <th class="px-3 py-2 border-r border-gray-700">#</th>
+                                <th class="px-3 py-2 border-r border-gray-700">Years</th>
+                                <th class="px-3 py-2 border-r border-gray-700">NBA Yrs</th>
+                                <th class="px-3 py-2 border-r border-gray-700">Start</th>
+                                <th class="px-3 py-2 border-r border-gray-700">End</th>
+                                <th class="px-3 py-2 border-r border-gray-700">End Status</th>
+                                <th class="px-3 py-2 border-r border-gray-700 text-center">Base</th>
+                                <th class="px-3 py-2 border-r border-gray-700 text-center">Auto</th>
+                                <th class="px-3 py-2 border-r border-gray-700 text-center">Patch</th>
+                                <th class="px-3 py-2 border-r border-gray-700">Location</th>
+                                <th class="px-3 py-2 border-r border-gray-700">Price</th>
+                                <th class="px-3 py-2 border-r border-gray-700">Origin</th>
+                                <th class="px-3 py-2 border-r border-gray-700">Process Req</th>
+                                <th class="px-3 py-2">Notes</th>
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-gray-700 bg-gray-800 text-gray-300">
                             ${items.map(c => `
                                 <tr class="hover:bg-gray-750">
-                                    <td class="px-4 py-1.5 border-r border-gray-700">
-                                        <button onclick="openEditModal(${c.id})" class="bg-blue-600 hover:bg-blue-700 text-white font-bold px-2 py-1 rounded text-xs">Edit</button>
+                                    <td class="px-3 py-1.5 border-r border-gray-700">
+                                        <button onclick="openEditModal(${c.id})" class="bg-blue-600 hover:bg-blue-700 text-white font-bold px-2 py-0.5 rounded text-xs">Full Edit</button>
                                     </td>
-                                    <td class="px-4 py-1.5 border-r border-gray-700">
+                                    <td class="px-3 py-1.5 border-r border-gray-700">
                                         <div class="flex space-x-1 max-w-[120px] overflow-x-auto">
                                             ${c.images.map(img => `<a href="/static/${img}" target="_blank"><img src="/static/${img}" class="w-8 h-8 object-cover rounded border border-gray-600"></a>`).join('') || '<span class="text-gray-600 italic text-xs">None</span>'}
                                         </div>
                                     </td>
-                                    <td class="px-4 py-1.5 border-r border-gray-700 font-bold text-white">${c.name}</td>
-                                    <td class="px-4 py-1.5 border-r border-gray-700 italic text-gray-400">${c.updated_name}</td>
-                                    <td class="px-4 py-1.5 border-r border-gray-700 text-center">${c.position}</td>
-                                    <td class="px-4 py-1.5 border-r border-gray-700">${c.school}</td>
-                                    <td class="px-4 py-1.5 border-r border-gray-700 font-mono text-center">${c.jersey_number}</td>
-                                    <td class="px-4 py-1.5 border-r border-gray-700 text-center">${c.years}</td>
-                                    <td class="px-4 py-1.5 border-r border-gray-700 text-center">${c.years_in_nba}</td>
-                                    <td class="px-4 py-1.5 border-r border-gray-700 text-center">${c.start}</td>
-                                    <td class="px-4 py-1.5 border-r border-gray-700 text-center">${c.end}</td>
-                                    <td class="px-4 py-1.5 border-r border-gray-700">${c.end_year}</td>
-                                    <td class="px-4 py-1.5 border-r border-gray-700 text-center">${c.status_base ? '<span class="text-green-400 font-bold">Yes</span>':'-'}</td>
-                                    <td class="px-4 py-1.5 border-r border-gray-700 text-center">${c.status_auto ? '<span class="text-purple-400 font-bold">Yes</span>':'-'}</td>
-                                    <td class="px-4 py-1.5 border-r border-gray-700 text-center">${c.status_patch ? '<span class="text-yellow-400 font-bold">Yes</span>':'-'}</td>
-                                    <td class="px-4 py-1.5 border-r border-gray-700 font-bold text-blue-300">${c.location}</td>
-                                    <td class="px-4 py-1.5 border-r border-gray-700 text-right font-mono">$${c.price.toFixed(2)}</td>
-                                    <td class="px-4 py-1.5 border-r border-gray-700">${c.origin}</td>
-                                    <td class="px-4 py-1.5 border-r border-gray-700 text-yellow-500 font-semibold">${c.process_required}</td>
-                                    <td class="px-4 py-1.5 border-r border-gray-700 space-x-1">
-                                        ${c.signed_url ? `<a href="${c.signed_url}" target="_blank" class="text-blue-400 text-xs underline">Signed Link</a>`:''}
-                                        ${c.auto_url ? `<a href="${c.auto_url}" target="_blank" class="text-blue-400 text-xs underline">Auto Link</a>`:''}
+                                    <td contenteditable="true" onblur="saveCell(${c.id}, 'name', this.innerText)" class="px-3 py-1.5 border-r border-gray-700 font-bold text-white focus:bg-gray-700 focus:outline-none">${c.name}</td>
+                                    <td contenteditable="true" onblur="saveCell(${c.id}, 'updated_name', this.innerText)" class="px-3 py-1.5 border-r border-gray-700 italic text-gray-400 focus:bg-gray-700 focus:outline-none">${c.updated_name}</td>
+                                    <td contenteditable="true" onblur="saveCell(${c.id}, 'position', this.innerText)" class="px-3 py-1.5 border-r border-gray-700 text-center focus:bg-gray-700 focus:outline-none">${c.position}</td>
+                                    <td contenteditable="true" onblur="saveCell(${c.id}, 'school', this.innerText)" class="px-3 py-1.5 border-r border-gray-700 focus:bg-gray-700 focus:outline-none">${c.school}</td>
+                                    <td contenteditable="true" onblur="saveCell(${c.id}, 'jersey_number', this.innerText)" class="px-3 py-1.5 border-r border-gray-700 font-mono text-center focus:bg-gray-700 focus:outline-none">${c.jersey_number}</td>
+                                    <td contenteditable="true" onblur="saveCell(${c.id}, 'years', this.innerText)" class="px-3 py-1.5 border-r border-gray-700 text-center focus:bg-gray-700 focus:outline-none">${c.years}</td>
+                                    <td contenteditable="true" onblur="saveCell(${c.id}, 'years_in_nba', this.innerText)" class="px-3 py-1.5 border-r border-gray-700 text-center focus:bg-gray-700 focus:outline-none">${c.years_in_nba}</td>
+                                    <td contenteditable="true" onblur="saveCell(${c.id}, 'start', this.innerText)" class="px-3 py-1.5 border-r border-gray-700 text-center focus:bg-gray-700 focus:outline-none">${c.start}</td>
+                                    <td contenteditable="true" onblur="saveCell(${c.id}, 'end', this.innerText)" class="px-3 py-1.5 border-r border-gray-700 text-center focus:bg-gray-700 focus:outline-none">${c.end}</td>
+                                    <td contenteditable="true" onblur="saveCell(${c.id}, 'end_year', this.innerText)" class="px-3 py-1.5 border-r border-gray-700 focus:bg-gray-700 focus:outline-none">${c.end_year}</td>
+                                    
+                                    <td class="px-3 py-1.5 border-r border-gray-700 text-center">
+                                        <input type="checkbox" ${c.status_base ? 'checked' : ''} onchange="saveCell(${c.id}, 'status_base', this.checked ? 1 : 0)" class="h-4 w-4 text-blue-600 rounded cursor-pointer">
                                     </td>
-                                    <td class="px-4 py-1.5 truncate max-w-xs text-gray-400">${c.notes}</td>
+                                    <td class="px-3 py-1.5 border-r border-gray-700 text-center">
+                                        <input type="checkbox" ${c.status_auto ? 'checked' : ''} onchange="saveCell(${c.id}, 'status_auto', this.checked ? 1 : 0)" class="h-4 w-4 text-purple-600 rounded cursor-pointer">
+                                    </td>
+                                    <td class="px-3 py-1.5 border-r border-gray-700 text-center">
+                                        <input type="checkbox" ${c.status_patch ? 'checked' : ''} onchange="saveCell(${c.id}, 'status_patch', this.checked ? 1 : 0)" class="h-4 w-4 text-yellow-600 rounded cursor-pointer">
+                                    </td>
+
+                                    <td contenteditable="true" onblur="saveCell(${c.id}, 'location', this.innerText)" class="px-3 py-1.5 border-r border-gray-700 font-bold text-blue-300 focus:bg-gray-700 focus:outline-none">${c.location}</td>
+                                    <td contenteditable="true" onblur="saveCell(${c.id}, 'price', this.innerText.replace('$', ''))" class="px-3 py-1.5 border-r border-gray-700 text-right font-mono focus:bg-gray-700 focus:outline-none">$${c.price.toFixed(2)}</td>
+                                    <td contenteditable="true" onblur="saveCell(${c.id}, 'origin', this.innerText)" class="px-3 py-1.5 border-r border-gray-700 focus:bg-gray-700 focus:outline-none">${c.origin}</td>
+                                    <td contenteditable="true" onblur="saveCell(${c.id}, 'process_required', this.innerText)" class="px-3 py-1.5 border-r border-gray-700 text-yellow-500 font-semibold focus:bg-gray-700 focus:outline-none">${c.process_required}</td>
+                                    <td contenteditable="true" onblur="saveCell(${c.id}, 'notes', this.innerText)" class="px-3 py-1.5 truncate max-w-xs text-gray-400 focus:bg-gray-700 focus:outline-none">${c.notes}</td>
                                 </tr>
                             `).join('')}
                         </tbody>
@@ -540,7 +558,7 @@
                                     ${c.updated_name ? `<p class="text-xs text-gray-400 italic">AKA: ${c.updated_name}</p>` : ''}
                                 </div>
                                 <div class="text-right flex items-center gap-2">
-                                    <button onclick="openEditModal(${c.id})" class="bg-blue-600 hover:bg-blue-700 text-white font-bold px-2.5 py-1 rounded text-xs">Edit</button>
+                                    <button onclick="openEditModal(${c.id})" class="bg-blue-600 hover:bg-blue-700 text-white font-bold px-2.5 py-1 rounded text-xs">Full Edit</button>
                                     <span class="bg-blue-600 text-white font-mono text-xs px-2 py-0.5 rounded">#${c.jersey_number || ''}</span>
                                 </div>
                             </div>

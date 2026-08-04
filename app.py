@@ -1,6 +1,6 @@
 import os
 import sqlite3
-from flask import Flask, render_template, request, redirect, url_for
+from flask import Flask, render_template, request, redirect, url_for, jsonify
 from werkzeug.utils import secure_filename
 
 app = Flask(__name__)
@@ -8,6 +8,7 @@ UPLOAD_FOLDER = 'static/uploads'
 app.config['UPLOAD_FOLDER'] = UPLOAD_FOLDER
 app.config['DATABASE'] = 'database.db'
 
+# Ensure the upload directory exists
 os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 
 def get_db_connection():
@@ -117,7 +118,7 @@ def index():
         
     return render_template('index.html', cards=cards)
 
-# NEW: Edit Route handling updating fields and appending new images
+# Route for modal form updates (handles text updates & appending new image uploads)
 @app.route('/edit/<int:card_id>', methods=['POST'])
 def edit_card(card_id):
     conn = get_db_connection()
@@ -150,7 +151,6 @@ def edit_card(card_id):
         auto_url = request.form['auto_url']
         updated_name = request.form['updated_name']
         
-        # Handle appending new images to existing ones
         existing_attachments = card['attachments'] or ""
         files = request.files.getlist('attachments')
         saved_paths = []
@@ -188,6 +188,31 @@ def edit_card(card_id):
     conn.close()
     return redirect(url_for('index'))
 
+# Endpoint for inline single-cell spreadsheet edits
+@app.route('/update_cell', methods=['POST'])
+def update_cell():
+    data = request.get_json()
+    card_id = data.get('id')
+    field = data.get('field')
+    value = data.get('value')
+    
+    allowed_fields = [
+        'name', 'updated_name', 'position', 'school', 'jersey_number', 
+        'years', 'years_in_nba', 'start', 'end', 'end_year', 
+        'status_base', 'status_auto', 'status_patch', 'location', 
+        'price', 'origin', 'process_required', 'signed_url', 'auto_url', 'notes'
+    ]
+    
+    if field in allowed_fields and card_id:
+        conn = get_db_connection()
+        conn.execute(f'UPDATE cards SET {field} = ? WHERE id = ?', (value, card_id))
+        conn.commit()
+        conn.close()
+        return jsonify({'status': 'success'})
+        
+    return jsonify({'status': 'error', 'message': 'Invalid field or ID'}), 400
+
 if __name__ == '__main__':
     init_db()
+    # Host on 0.0.0.0 to enable mobile access over local Wi-Fi
     app.run(debug=True, host='0.0.0.0', port=5000)
