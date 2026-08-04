@@ -12,8 +12,9 @@
         
         <!-- Action Buttons -->
         <div class="mb-4 text-right">
-            <button onclick="toggleForm()" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded text-sm transition shadow-md w-full sm:w-auto">
-                ? Add New Entry / Take Photo
+            <button onclick="toggleForm()" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded text-sm transition shadow-md w-full sm:w-auto inline-flex items-center justify-center gap-2">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+                <span>Add New Entry / Take Photo</span>
             </button>
         </div>
 
@@ -104,7 +105,7 @@
                         <input type="text" name="process_required" class="w-full bg-gray-700 border border-gray-600 rounded p-2.5 text-base text-white">
                     </div>
                     <div class="sm:col-span-2 md:col-span-4">
-                        <label class="block text-xs font-semibold mb-1 text-gray-400">?? Take Card Photos / Add Multiple Images</label>
+                        <label class="block text-xs font-semibold mb-1 text-gray-400">Take Card Photos / Add Multiple Images</label>
                         <input type="file" name="attachments" accept="image/*" capture="environment" multiple class="w-full text-sm text-gray-400 file:mr-3 file:py-2.5 file:px-4 file:rounded file:border-0 file:bg-blue-600 file:text-white text-base">
                     </div>
                 </div>
@@ -189,6 +190,127 @@
         <div id="viewAnchor"></div>
     </div>
 
+    <!-- EDIT RECORD MODAL -->
+    <div id="editModal" class="hidden fixed inset-0 bg-black bg-opacity-75 z-50 flex items-center justify-center p-3 overflow-y-auto">
+        <div class="bg-gray-800 p-4 md:p-6 rounded-lg shadow-2xl max-w-4xl w-full border border-gray-700 max-h-[90vh] overflow-y-auto my-auto">
+            <div class="flex justify-between items-center mb-4 border-b border-gray-700 pb-2">
+                <h2 class="text-lg font-bold text-blue-400">Edit Record & Add Photos</h2>
+                <button onclick="closeEditModal()" class="text-gray-400 hover:text-white text-xl font-bold">&times;</button>
+            </div>
+            
+            <form id="editCardForm" method="POST" enctype="multipart/form-data">
+                <h3 class="text-xs font-bold uppercase tracking-wider text-blue-400 mb-3">1. Player Identity</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 mb-5">
+                    <div>
+                        <label class="block text-xs font-semibold mb-1 text-gray-400">Name *</label>
+                        <input type="text" id="edit_name" name="name" required class="w-full bg-gray-700 border border-gray-600 rounded p-2.5 text-white text-base">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold mb-1 text-gray-400">Updated Name</label>
+                        <input type="text" id="edit_updated_name" name="updated_name" class="w-full bg-gray-700 border border-gray-600 rounded p-2.5 text-white text-base">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold mb-1 text-gray-400">Position</label>
+                        <input type="text" id="edit_position" name="position" class="w-full bg-gray-700 border border-gray-600 rounded p-2.5 text-white text-base">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold mb-1 text-gray-400">Jersey Number</label>
+                        <input type="text" id="edit_jersey_number" name="jersey_number" class="w-full bg-gray-700 border border-gray-600 rounded p-2.5 text-white text-base">
+                    </div>
+                    <div class="sm:col-span-2 md:col-span-4">
+                        <label class="block text-xs font-semibold mb-1 text-gray-400">School / College</label>
+                        <input type="text" id="edit_school" name="school" class="w-full bg-gray-700 border border-gray-600 rounded p-2.5 text-white text-base">
+                    </div>
+                </div>
+
+                <h3 class="text-xs font-bold uppercase tracking-wider text-blue-400 mb-3">2. Timeframe & Career</h3>
+                <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 mb-5">
+                    <div>
+                        <label class="block text-xs font-semibold mb-1 text-gray-400">Years</label>
+                        <input type="text" id="edit_years" name="years" class="w-full bg-gray-700 border border-gray-600 rounded p-2.5 text-base text-white">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold mb-1 text-gray-400">Years in NBA</label>
+                        <input type="text" id="edit_years_in_nba" name="years_in_nba" class="w-full bg-gray-700 border border-gray-600 rounded p-2.5 text-base text-white">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold mb-1 text-gray-400">Start (Year)</label>
+                        <input type="text" id="edit_start" name="start" class="w-full bg-gray-700 border border-gray-600 rounded p-2.5 text-base text-white">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold mb-1 text-gray-400">End (Year)</label>
+                        <input type="text" id="edit_end" name="end" class="w-full bg-gray-700 border border-gray-600 rounded p-2.5 text-base text-white">
+                    </div>
+                    <div class="col-span-2 sm:col-span-1">
+                        <label class="block text-xs font-semibold mb-1 text-gray-400">End Year Status</label>
+                        <input type="text" id="edit_end_year" name="end_year" class="w-full bg-gray-700 border border-gray-600 rounded p-2.5 text-base text-white">
+                    </div>
+                </div>
+
+                <h3 class="text-xs font-bold uppercase tracking-wider text-blue-400 mb-3">3. Variations Owned</h3>
+                <div class="grid grid-cols-3 gap-2 mb-5 bg-gray-900 p-3 rounded border border-gray-700 text-center">
+                    <label class="flex flex-col items-center p-2 rounded border border-gray-700 bg-gray-800 cursor-pointer">
+                        <input type="checkbox" id="edit_status_base" name="status_base" value="1" class="h-5 w-5 text-blue-500 mb-1">
+                        <span class="text-xs text-gray-300 font-bold">Base</span>
+                    </label>
+                    <label class="flex flex-col items-center p-2 rounded border border-gray-700 bg-gray-800 cursor-pointer">
+                        <input type="checkbox" id="edit_status_auto" name="status_auto" value="1" class="h-5 w-5 text-blue-500 mb-1">
+                        <span class="text-xs text-gray-300 font-bold">Auto</span>
+                    </label>
+                    <label class="flex flex-col items-center p-2 rounded border border-gray-700 bg-gray-800 cursor-pointer">
+                        <input type="checkbox" id="edit_status_patch" name="status_patch" value="1" class="h-5 w-5 text-blue-500 mb-1">
+                        <span class="text-xs text-gray-300 font-bold">Patch</span>
+                    </label>
+                </div>
+
+                <h3 class="text-xs font-bold uppercase tracking-wider text-blue-400 mb-3">4. Logistics & Add New Photos</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 mb-5">
+                    <div>
+                        <label class="block text-xs font-semibold mb-1 text-gray-400">Storage Location</label>
+                        <input type="text" id="edit_location" name="location" class="w-full bg-gray-700 border border-gray-600 rounded p-2.5 text-base text-white">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold mb-1 text-gray-400">Price Paid ($)</label>
+                        <input type="number" step="0.01" id="edit_price" name="price" class="w-full bg-gray-700 border border-gray-600 rounded p-2.5 text-base text-white">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold mb-1 text-gray-400">Origin</label>
+                        <input type="text" id="edit_origin" name="origin" class="w-full bg-gray-700 border border-gray-600 rounded p-2.5 text-base text-white">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold mb-1 text-gray-400">Process Required</label>
+                        <input type="text" id="edit_process_required" name="process_required" class="w-full bg-gray-700 border border-gray-600 rounded p-2.5 text-base text-white">
+                    </div>
+                    <div class="sm:col-span-2 md:col-span-4">
+                        <label class="block text-xs font-semibold mb-1 text-gray-400">Add More Card Photos (Appends to Existing)</label>
+                        <input type="file" name="attachments" accept="image/*" capture="environment" multiple class="w-full text-sm text-gray-400 file:mr-3 file:py-2.5 file:px-4 file:rounded file:border-0 file:bg-blue-600 file:text-white text-base">
+                    </div>
+                </div>
+
+                <h3 class="text-xs font-bold uppercase tracking-wider text-blue-400 mb-3">5. URLs & Notes</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-5">
+                    <div>
+                        <label class="block text-xs font-semibold mb-1 text-gray-400">Signed URL</label>
+                        <input type="url" id="edit_signed_url" name="signed_url" class="w-full bg-gray-700 border border-gray-600 rounded p-2.5 text-base text-white">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold mb-1 text-gray-400">Auto URL</label>
+                        <input type="url" id="edit_auto_url" name="auto_url" class="w-full bg-gray-700 border border-gray-600 rounded p-2.5 text-base text-white">
+                    </div>
+                    <div class="sm:col-span-2">
+                        <label class="block text-xs font-semibold mb-1 text-gray-400">Notes</label>
+                        <textarea id="edit_notes" name="notes" rows="2" class="w-full bg-gray-700 border border-gray-600 rounded p-2.5 text-base text-white"></textarea>
+                    </div>
+                </div>
+
+                <div class="mt-4 flex flex-col sm:flex-row gap-2">
+                    <button type="submit" class="w-full sm:flex-1 bg-blue-600 text-white font-bold p-3 rounded text-base hover:bg-blue-700 transition">Update Record</button>
+                    <button type="button" onclick="closeEditModal()" class="w-full sm:w-auto bg-gray-600 text-white font-bold p-3 rounded text-base hover:bg-gray-700 transition">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
     <script>
         let baseCards = [
             {% for card in cards %}
@@ -230,6 +352,39 @@
             form.classList.toggle('hidden');
         }
 
+        function openEditModal(cardId) {
+            const card = baseCards.find(c => c.id === cardId);
+            if (!card) return;
+
+            document.getElementById('editCardForm').action = '/edit/' + cardId;
+            document.getElementById('edit_name').value = card.name;
+            document.getElementById('edit_updated_name').value = card.updated_name;
+            document.getElementById('edit_position').value = card.position;
+            document.getElementById('edit_jersey_number').value = card.jersey_number;
+            document.getElementById('edit_school').value = card.school;
+            document.getElementById('edit_years').value = card.years;
+            document.getElementById('edit_years_in_nba').value = card.years_in_nba;
+            document.getElementById('edit_start').value = card.start;
+            document.getElementById('edit_end').value = card.end;
+            document.getElementById('edit_end_year').value = card.end_year;
+            document.getElementById('edit_status_base').checked = card.status_base === 1;
+            document.getElementById('edit_status_auto').checked = card.status_auto === 1;
+            document.getElementById('edit_status_patch').checked = card.status_patch === 1;
+            document.getElementById('edit_location').value = card.location;
+            document.getElementById('edit_price').value = card.price || '';
+            document.getElementById('edit_origin').value = card.origin;
+            document.getElementById('edit_process_required').value = card.process_required;
+            document.getElementById('edit_signed_url').value = card.signed_url;
+            document.getElementById('edit_auto_url').value = card.auto_url;
+            document.getElementById('edit_notes').value = card.notes;
+
+            document.getElementById('editModal').classList.remove('hidden');
+        }
+
+        function closeEditModal() {
+            document.getElementById('editModal').classList.add('hidden');
+        }
+
         function toggleSortDirection() {
             currentSortAsc = !currentSortAsc;
             document.getElementById('sortDirection').innerText = currentSortAsc ? "A-Z" : "Z-A";
@@ -245,8 +400,8 @@
             if(rawQuery !== "") {
                 processed = processed.filter(item => {
                     if (field.startsWith("status_")) {
-                        const isTrueMatch = ["yes", "owned", "1", "true", "?"].includes(rawQuery);
-                        const isFalseMatch = ["no", "needed", "0", "false", "-"].includes(rawQuery);
+                        const isTrueMatch = ["yes", "owned", "1", "true"].includes(rawQuery);
+                        const isFalseMatch = ["no", "needed", "0", "false"].includes(rawQuery);
                         
                         if (isTrueMatch) return item[field] === 1;
                         if (isFalseMatch) return item[field] === 0;
@@ -306,7 +461,7 @@
             section.className = "mb-8";
             section.innerHTML = `
                 <div class="bg-gray-800 text-blue-400 font-bold px-4 py-2 rounded-t border-b border-gray-700 uppercase tracking-wider text-xs flex justify-between items-center shadow">
-                    <span>?? ${title}</span>
+                    <span>Group: ${title}</span>
                     <span class="bg-gray-900 text-gray-400 text-[10px] px-2 py-0.5 rounded font-mono">${items.length} items</span>
                 </div>
                 
@@ -314,6 +469,7 @@
                     <table class="min-w-full divide-y divide-gray-700 text-sm text-left whitespace-nowrap">
                         <thead class="bg-gray-850 text-gray-400 sticky top-0 uppercase text-xs font-bold tracking-wider z-10">
                             <tr>
+                                <th class="px-4 py-2 border-r border-gray-700">Actions</th>
                                 <th class="px-4 py-2 border-r border-gray-700">Images</th>
                                 <th class="px-4 py-2 border-r border-gray-700">Name</th>
                                 <th class="px-4 py-2 border-r border-gray-700">AKA</th>
@@ -340,6 +496,9 @@
                             ${items.map(c => `
                                 <tr class="hover:bg-gray-750">
                                     <td class="px-4 py-1.5 border-r border-gray-700">
+                                        <button onclick="openEditModal(${c.id})" class="bg-blue-600 hover:bg-blue-700 text-white font-bold px-2 py-1 rounded text-xs">Edit</button>
+                                    </td>
+                                    <td class="px-4 py-1.5 border-r border-gray-700">
                                         <div class="flex space-x-1 max-w-[120px] overflow-x-auto">
                                             ${c.images.map(img => `<a href="/static/${img}" target="_blank"><img src="/static/${img}" class="w-8 h-8 object-cover rounded border border-gray-600"></a>`).join('') || '<span class="text-gray-600 italic text-xs">None</span>'}
                                         </div>
@@ -354,16 +513,16 @@
                                     <td class="px-4 py-1.5 border-r border-gray-700 text-center">${c.start}</td>
                                     <td class="px-4 py-1.5 border-r border-gray-700 text-center">${c.end}</td>
                                     <td class="px-4 py-1.5 border-r border-gray-700">${c.end_year}</td>
-                                    <td class="px-4 py-1.5 border-r border-gray-700 text-center">${c.status_base ? '<span class="text-green-400 font-bold">?</span>':'-'}</td>
-                                    <td class="px-4 py-1.5 border-r border-gray-700 text-center">${c.status_auto ? '<span class="text-purple-400 font-bold">?</span>':'-'}</td>
-                                    <td class="px-4 py-1.5 border-r border-gray-700 text-center">${c.status_patch ? '<span class="text-yellow-400 font-bold">?</span>':'-'}</td>
+                                    <td class="px-4 py-1.5 border-r border-gray-700 text-center">${c.status_base ? '<span class="text-green-400 font-bold">Yes</span>':'-'}</td>
+                                    <td class="px-4 py-1.5 border-r border-gray-700 text-center">${c.status_auto ? '<span class="text-purple-400 font-bold">Yes</span>':'-'}</td>
+                                    <td class="px-4 py-1.5 border-r border-gray-700 text-center">${c.status_patch ? '<span class="text-yellow-400 font-bold">Yes</span>':'-'}</td>
                                     <td class="px-4 py-1.5 border-r border-gray-700 font-bold text-blue-300">${c.location}</td>
                                     <td class="px-4 py-1.5 border-r border-gray-700 text-right font-mono">$${c.price.toFixed(2)}</td>
                                     <td class="px-4 py-1.5 border-r border-gray-700">${c.origin}</td>
                                     <td class="px-4 py-1.5 border-r border-gray-700 text-yellow-500 font-semibold">${c.process_required}</td>
                                     <td class="px-4 py-1.5 border-r border-gray-700 space-x-1">
-                                        ${c.signed_url ? `<a href="${c.signed_url}" target="_blank" class="text-blue-400 text-xs underline">Signed??</a>`:''}
-                                        ${c.auto_url ? `<a href="${c.auto_url}" target="_blank" class="text-blue-400 text-xs underline">Auto??</a>`:''}
+                                        ${c.signed_url ? `<a href="${c.signed_url}" target="_blank" class="text-blue-400 text-xs underline">Signed Link</a>`:''}
+                                        ${c.auto_url ? `<a href="${c.auto_url}" target="_blank" class="text-blue-400 text-xs underline">Auto Link</a>`:''}
                                     </td>
                                     <td class="px-4 py-1.5 truncate max-w-xs text-gray-400">${c.notes}</td>
                                 </tr>
@@ -380,9 +539,9 @@
                                     <h4 class="font-extrabold text-white text-base">${c.name}</h4>
                                     ${c.updated_name ? `<p class="text-xs text-gray-400 italic">AKA: ${c.updated_name}</p>` : ''}
                                 </div>
-                                <div class="text-right">
+                                <div class="text-right flex items-center gap-2">
+                                    <button onclick="openEditModal(${c.id})" class="bg-blue-600 hover:bg-blue-700 text-white font-bold px-2.5 py-1 rounded text-xs">Edit</button>
                                     <span class="bg-blue-600 text-white font-mono text-xs px-2 py-0.5 rounded">#${c.jersey_number || ''}</span>
-                                    <p class="text-xs text-gray-400 mt-1 font-semibold">${c.position || 'N/A'}</p>
                                 </div>
                             </div>
                             
@@ -399,16 +558,16 @@
                             </div>
 
                             <div class="grid grid-cols-2 gap-x-2 gap-y-1 text-xs text-gray-300 bg-gray-850 p-2.5 rounded">
-                                <div>?? <strong>Loc:</strong> <span class="text-blue-300 font-semibold">${c.location}</span></div>
-                                <div class="text-right">?? <strong>Price:</strong> $${c.price.toFixed(2)}</div>
-                                <div>?? <strong>School:</strong> ${c.school || 'N/A'}</div>
-                                <div class="text-right">? <strong>NBA Yrs:</strong> ${c.years_in_nba}</div>
+                                <div>Location: <span class="text-blue-300 font-semibold">${c.location}</span></div>
+                                <div class="text-right">Price: $${c.price.toFixed(2)}</div>
+                                <div>School: ${c.school || 'N/A'}</div>
+                                <div class="text-right">NBA Yrs: ${c.years_in_nba}</div>
                             </div>
 
                             ${c.signed_url || c.auto_url ? `
                                 <div class="mt-2.5 pt-2 border-t border-gray-700 flex gap-4 text-xs">
-                                    ${c.signed_url ? `<a href="${c.signed_url}" target="_blank" class="text-blue-400 underline font-semibold">Signed Link ??</a>` : ''}
-                                    ${c.auto_url ? `<a href="${c.auto_url}" target="_blank" class="text-blue-400 underline font-semibold">Auto Link ??</a>` : ''}
+                                    ${c.signed_url ? `<a href="${c.signed_url}" target="_blank" class="text-blue-400 underline font-semibold">Signed Link</a>` : ''}
+                                    ${c.auto_url ? `<a href="${c.auto_url}" target="_blank" class="text-blue-400 underline font-semibold">Auto Link</a>` : ''}
                                 </div>
                             ` : ''}
                         </div>
